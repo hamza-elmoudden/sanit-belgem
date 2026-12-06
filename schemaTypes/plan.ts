@@ -70,8 +70,7 @@ export const plan = defineType({
     defineField({
       name: "slug",
       title: "Slug",
-      type: "slug",
-      options: { source: "title.en" },
+      type: "localeSlug",
       validation: (R) => R.required(),
     }),
     defineField({
