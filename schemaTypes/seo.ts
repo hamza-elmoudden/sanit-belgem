@@ -25,9 +25,7 @@ export const seo = defineType({
     defineField({
       name: "keywords",
       title: "Keywords",
-      type: "array",
-      of: [{ type: "string" }],
-      options: { layout: "tags" },
+      type: "localeKeywords",
     }),
     defineField({
       name: "canonicalUrl",
