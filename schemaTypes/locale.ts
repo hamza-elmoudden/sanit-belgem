@@ -70,3 +70,52 @@ export const maxLocaleLength =
     }
     return true
   }
+
+/**
+ * localeSlug — one slug per language (source: the same language of `title`)
+ * Usage:  type: 'localeSlug'
+ */
+export const localeSlug = defineType({
+  name: 'localeSlug',
+  title: 'Localized Slug',
+  type: 'object',
+  fieldsets: [
+    { name: 'translations', title: 'Translations', options: { collapsible: true } },
+  ],
+  fields: SUPPORTED_LANGUAGES.map((lang) =>
+    defineField({
+      name: lang.id,
+      title: lang.title,
+      type: 'slug',
+      fieldset: lang.isDefault ? undefined : 'translations',
+      options: {
+        maxLength: 96,
+        source: (doc: any) => doc?.title?.[lang.id] || doc?.title?.en || '',
+      },
+      validation: lang.isDefault ? (R) => R.required() : undefined,
+    })
+  ),
+})
+
+/**
+ * localeKeywords — one list of keyword tags per language
+ * Usage:  type: 'localeKeywords'
+ */
+export const localeKeywords = defineType({
+  name: 'localeKeywords',
+  title: 'Localized Keywords',
+  type: 'object',
+  fieldsets: [
+    { name: 'translations', title: 'Translations', options: { collapsible: true } },
+  ],
+  fields: SUPPORTED_LANGUAGES.map((lang) =>
+    defineField({
+      name: lang.id,
+      title: lang.title,
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: { layout: 'tags' },
+      fieldset: lang.isDefault ? undefined : 'translations',
+    })
+  ),
+})
