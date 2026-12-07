@@ -98,7 +98,7 @@ export const localeSlug = defineType({
 })
 
 /**
- * localeKeywords — one list of keyword tags per language
+ * localeKeywords — comma-separated keywords per language (one text field each)
  * Usage:  type: 'localeKeywords'
  */
 export const localeKeywords = defineType({
@@ -112,9 +112,12 @@ export const localeKeywords = defineType({
     defineField({
       name: lang.id,
       title: lang.title,
-      type: 'array',
-      of: [{ type: 'string' }],
-      options: { layout: 'tags' },
+      // Plain comma-separated text (saves as you type). The frontend splits it on commas.
+      type: 'text',
+      rows: 2,
+      description: lang.isDefault
+        ? 'Separate keywords with commas, e.g. iptv, iptv subscription, premium iptv'
+        : undefined,
       fieldset: lang.isDefault ? undefined : 'translations',
     })
   ),
