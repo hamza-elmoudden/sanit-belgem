@@ -42,12 +42,32 @@ export const comment = defineType({
     }),
 
     defineField({
+      name: "createdAt",
+      title: "Created At",
+      type: "datetime",
+      description: "Date shown for this review. You can change it.",
+      initialValue: () => new Date().toISOString(),
+    }),
+
+    defineField({
       name: "show",
       title: "Show Comment",
       type: "boolean",
       description: "Turn on to show this comment on the website",
       initialValue: false,
     }),
+  ],
+  orderings: [
+    {
+      title: "Created Date, Newest",
+      name: "createdAtDesc",
+      by: [{ field: "createdAt", direction: "desc" }],
+    },
+    {
+      title: "Created Date, Oldest",
+      name: "createdAtAsc",
+      by: [{ field: "createdAt", direction: "asc" }],
+    },
   ],
   preview: {
     select: {
