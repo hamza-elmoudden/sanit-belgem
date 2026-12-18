@@ -20,6 +20,12 @@ export const homePage = defineType({
       validation: (R) => R.required().custom(maxLocaleLength(300)),
     }),
     defineField({
+      name: "deviceSectionTitle",
+      title: "Device Section Heading",
+      description: "Leave empty to use the site's default heading.",
+      type: "localeString",
+    }),
+    defineField({
       name: "seo",
       title: "SEO",
       type: "seo",
